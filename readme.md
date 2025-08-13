@@ -1,0 +1,5 @@
+# @ConfigurationProperties classes in the test roots
+
+the classes annotated with `@ConfigurationProperties` are not recognized as beans if they are enabled by some test class
+However, the configuration properties defined by these classes are resolved
+
