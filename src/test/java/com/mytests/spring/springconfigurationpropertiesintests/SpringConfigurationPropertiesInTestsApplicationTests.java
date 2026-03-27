@@ -1,6 +1,9 @@
 package com.mytests.spring.springconfigurationpropertiesintests;
 
-import com.mytests.spring.scanned.ScannedConfigProps;
+import com.mytests.spring.enabled.TestConfigPropertiesEnabledInTestConfig;
+import com.mytests.spring.scanned.TestConfigPropertiesScannedByTestConfig;
+import com.mytests.spring.src_scanned.SrcConfigPropsScannedByApp;
+import com.mytests.spring.src_scanned.TestConfigPropsScannedByApp;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -9,44 +12,80 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.stereotype.Component;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
+// no gutter for `@ConfigurationPropertiesScan`:
 @ConfigurationPropertiesScan("com.mytests.spring.scanned")
-@EnableConfigurationProperties({OuterConfigProperties.class,
-                                SrcConfigProps.class,
+@EnableConfigurationProperties({TestConfigPropertiesEnabledInTestConfig.class,
+                                SrcConfigPropsEnabledByTestConfig.class,
                                 SpringConfigurationPropertiesInTestsApplicationTests.InnerConfigProps.class})
 class SpringConfigurationPropertiesInTestsApplicationTests {
 
-    @Autowired // should be available but isn't
-    ScannedConfigProps scannedConfigProps;
-    @Autowired   // should be available but isn't
-    SrcConfigProps srcConfigProps;
-    @Autowired // should be available but isn't
-    OuterConfigProperties outerConfigProperties;
-    @Autowired // should be available but isn't
+
+    @Autowired // false autowiring error
+    TestConfigPropertiesScannedByTestConfig testConfigPropertiesScannedByTestConfig;
+    @Autowired   // false autowiring error
+    SrcConfigPropsEnabledByTestConfig srcConfigPropsEnabledByTestConfig;
+    @Autowired // false autowiring error
+    TestConfigPropertiesEnabledInTestConfig testConfigPropertiesEnabledInTestConfig;
+    @Autowired // false autowiring error
     private InnerConfigProps innerConfigProps;
+    @Autowired   // ok
+    private SrcConfigPropsScannedByApp srcConfigPropsScannedByApp;
+    @Autowired   // ok
+    private SrcRecordConfigPropEnabledByApp srcRecordConfigPropEnabledByApp;
+    @Autowired   // ok
+    private SpringConfigurationPropertiesInTestsApplication.SrcInnerRecordConfigPropEnabledByApp srcInnerRecordConfigPropEnabledByApp;
+    @Autowired   // ok
+    private TestConfigPropsScannedByApp testConfigPropsScannedByApp;
+
+
     @Autowired(required = false) // should Not be available but is shown as available
     InnerComponent innerComponent;
     @Autowired // ok
     OuterComponent outerComponent;
 
     @Test
-    void testScannedConfigProps() {
-        assertNotNull(scannedConfigProps);
+    void testTestConfigPropsScannedByTest() {
+        assertNotNull(testConfigPropertiesScannedByTestConfig);
+        assertEquals("from test class scanned by test", testConfigPropertiesScannedByTestConfig.getP1());
     }
     @Test
-    void testSrcConfigProps() {
-        assertNotNull(srcConfigProps);
+    void testSrcConfigPropsEnabledByTest() {
+        assertNotNull(srcConfigPropsEnabledByTestConfig);
+        assertEquals("from src class enabled by test", srcConfigPropsEnabledByTestConfig.getP1());
     }
     @Test
-    void testOuterConfigProps() {
-        assertNotNull(outerConfigProperties);
+    void testTestConfigPropsEnabledByTest() {
+        assertNotNull(testConfigPropertiesEnabledInTestConfig);
+        assertEquals("from test class enabled in test", testConfigPropertiesEnabledInTestConfig.getP1());
     }
     @Test
-    void testInnerConfigProps() {
+    void testInnerTestConfigPropsEnabledByTest() {
         assertNotNull(innerConfigProps);
+        assertEquals("from inner test class enabled in test", innerConfigProps.p1);
+    }
+    @Test
+    void testSrcRecordConfigPropsEnabledByTest() {
+        assertNotNull(srcRecordConfigPropEnabledByApp);
+        assertEquals("from src class enabled by app", srcRecordConfigPropEnabledByApp.p1());
+    }
+    @Test
+    void  testSrcConfigPropsScannedByApp() {
+        assertNotNull(srcConfigPropsScannedByApp);
+        assertEquals("from src class scanned by app", srcConfigPropsScannedByApp.getProp1());
+    }
+    @Test
+    void testTestConfigPropsScannedByApp() {
+        assertNotNull(testConfigPropsScannedByApp);
+        assertEquals("from test class scanned by app",  testConfigPropsScannedByApp.getP1());
+    }
+
+    @Test
+    void testInnerTestConfigPropsScannedByApp() {
+        assertNotNull(srcInnerRecordConfigPropEnabledByApp);
+        assertEquals("from inner src class enabled by app", srcInnerRecordConfigPropEnabledByApp.p1());
     }
     @Test
     void testInnerComponent() {
@@ -57,9 +96,11 @@ class SpringConfigurationPropertiesInTestsApplicationTests {
         assertNotNull(outerComponent);
     }
 
-
-    @ConfigurationProperties("inner.test.props")
-    record InnerConfigProps(String p1) {}
+    // no bean gutter icon:
+    @ConfigurationProperties("test.test-enabled.inner.props")
+    record InnerConfigProps(String p1) {
+        // no gutter for configuration property set in the test application.properties 
+    }
 
     @Component
     static
