@@ -15,8 +15,8 @@ error is shown for the `@ConfigurationProperties`-annotated class scanned by tes
 
 3. No gutter icon for `@ConfigurationPropertiesScan` annotation in test class
    (see `com.mytests.spring.springconfigurationpropertiesintests.SpringConfigurationPropertiesInTestsApplicationTests` class)
-4. Inner `@ConfigurationProperties` class in test class is not recognized as bean
-   (see `com.mytests.spring.springconfigurationpropertiesintests.SpringConfigurationPropertiesInTestsApplicationTests` class)
-5. Inner `@ConfigurationProperties` record doesn't have gutter for assigned properties
+
+4. Inner `@ConfigurationProperties` record doesn't have gutter for assigned properties
       (see `com.mytests.spring.springconfigurationpropertiesintests.SpringConfigurationPropertiesInTestsApplication` class)
-6. The configuration properties defined in the test CP classes are resolved in the src `application.properties`
+
+5. The configuration properties defined in the test CP classes are resolved in the src `application.properties`
