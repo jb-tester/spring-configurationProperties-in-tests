@@ -1,4 +1,4 @@
-# @ConfigurationProperties classes in the test roots
+# @ConfigurationProperties classes in the test roots, enabled by test class
 
 1. the classes annotated with `@ConfigurationProperties` are not recognized as beans if they are enabled by some test class
 (via the `@EnableConfigurationProperties` or `@ConfigurationPropertiesScan` annotations)
@@ -18,5 +18,8 @@ error is shown for the `@ConfigurationProperties`-annotated class scanned by tes
 
 4. Inner `@ConfigurationProperties` record doesn't have gutter for assigned properties
       (see `com.mytests.spring.springconfigurationpropertiesintests.SpringConfigurationPropertiesInTestsApplication` class)
+   https://youtrack.jetbrains.com/issue/IDEA-387678/Spring-Boot-inner-ConfigurationProperties-record-properties-dont-have-the-gutter-icons
 
 5. The configuration properties defined in the test CP classes are resolved in the src `application.properties`
+   https://youtrack.jetbrains.com/issue/IDEA-387679/Spring-Boot-configuration-properties-defined-in-the-test-ConfigurationProperties-should-not-be-available-in-the-src
+
