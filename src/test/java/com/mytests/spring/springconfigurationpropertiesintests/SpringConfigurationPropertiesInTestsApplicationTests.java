@@ -16,13 +16,14 @@ import org.springframework.stereotype.Component;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
-// no gutter for `@ConfigurationPropertiesScan` - fixed, but no scanned cp classes are found:
+// no gutter for `@ConfigurationPropertiesScan` - fixed, but no scanned cp classes are found; also fixed
 @ConfigurationPropertiesScan("com.mytests.spring.scanned")
 @EnableConfigurationProperties({TestConfigPropertiesEnabledInTestConfig.class,
                                 SrcConfigPropsEnabledByTestConfig.class,
                                 SpringConfigurationPropertiesInTestsApplicationTests.InnerConfigProps.class})
 // class has bean gutter icon now, but it is not a bean actually.
 // Also, no gutter actions except diagrams-related work
+// FIXED now: no gutter is shown again.
 class SpringConfigurationPropertiesInTestsApplicationTests {
 
 
@@ -112,7 +113,10 @@ class SpringConfigurationPropertiesInTestsApplicationTests {
         assertEquals(0, amount);
     }
 
-    // no bean gutter icon - fixed, but the actions don't work
+    // no bean gutter icon - fixed, but the actions don't work:
+    // work: navigate to autowired candidates, diagrams
+    // doesn't work: navigate to declaration
+    // works partially: select in Spring beans - navigation is performed, but the test beans are not shown there (different known issue)
     @ConfigurationProperties("test.test-enabled.inner.props")
     record InnerConfigProps(String p1) {
         // no gutter for configuration property set in the test application.properties 
